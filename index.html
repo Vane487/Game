@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Memory Pair Game - Ванесса Гудан</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Memory Pair Game</h1>
+
+    <!-- Налаштування (Medium & Advanced) -->
+    <div id="setup-screen" class="panel">
+        <h2>Налаштування</h2>
+        <div class="row">
+            <label>Гравці:
+                <select id="mode-select">
+                    <option value="1">1 Гравець</option>
+                    <option value="2">2 Гравці</option>
+                </select>
+            </label>
+        </div>
+        <div id="player-names" class="row">
+            <input type="text" id="p1-name" placeholder="Ім'я 1" value="Ванесса">
+            <input type="text" id="p2-name" placeholder="Ім'я 2" style="display:none">
+        </div>
+        <div class="row">
+            <label>Поле:
+                <select id="grid-size">
+                    <option value="4x3">4x3 (12 карток)</option>
+                    <option value="4x4">4x4 (16 карток)</option>
+                    <option value="5x4">5x4 (20 карток)</option>
+                </select>
+            </label>
+        </div>
+        <div class="row">
+            <label>Складність:
+                <select id="difficulty">
+                    <option value="easy">Easy (3 хв)</option>
+                    <option value="normal">Normal (2 хв)</option>
+                    <option value="hard">Hard (1 хв)</option>
+                </select>
+            </label>
+        </div>
+        <div class="row">
+            <label>Раундів: <input type="number" id="rounds-input" value="1" min="1" max="5"></label>
+        </div>
+        <div class="actions">
+            <button id="start-btn">Розпочати гру</button>
+            <button id="reset-config-btn">Скинути налаштування</button>
+        </div>
+    </div>
+
+    <!-- Ігровий екран -->
+    <div id="game-screen" style="display:none">
+        <div class="stats">
+            <div id="turn-display">Хід: <span id="active-player">-</span></div>
+            <div>Таймер: <span id="timer-val">00:00</span></div>
+            <div>Ходи: <span id="moves-val">0</span></div>
+        </div>
+        <div id="board" class="grid"></div>
+        <button id="restart-btn">Рестарт</button>
+    </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
